@@ -146,7 +146,17 @@ const express = witnesses.slice(0, 3);
   .ra-xp-line { font-size:1.2rem; line-height:1.35; }
   .ra-xp-who { color:#555; margin-top:.2rem; }
 
-  @media (max-width: 640px) { .ra-street { --slot:140px; height:240px; } .ra-next { display:none; } }
+  @media (max-width: 640px) {
+    .ra-street { --slot:140px; height:240px; } .ra-next { display:none; }
+    /* On phones the play and Express buttons sit right under the dispatch bar, so the recruiter shortcut is on the
+       first screen of the chapter instead of below the street and the statement. */
+    [data-ride] { display:flex; flex-direction:column; }
+    .ra-radio { order:-2; }
+    .ra-controls, .ra-xp { order:-1; }
+    .ra-controls { margin-top:1rem; gap:.7rem 1rem; }
+    /* The stop row is swipeable and numbered, so the ←/→ keys and the counter would only repeat it here. */
+    .ra-controls > span { display:none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .ra-world, .ra-house, .ra-win, .ra-car { transition:none; }
     .ra-car.moving svg, .ra-car.moving .ra-wheel, .ra-led, .ra-l1, .ra-l2, .ra-bubble { animation:none; }
