@@ -384,20 +384,7 @@ kbd { font: inherit; border:2px solid #111; padding:0 .35em; background:#fff; bo
 /* Below 640px the folders carry only the tab, the title and the headline. */
 @media (max-width: 639px) { .folder-meta, .folder-open { display:none; } .folder-title { font-size:1.1rem; } .folder { padding:.9rem .55rem .6rem; } }
 /* ── The line-up (Chapter 3) ── */
-.lu-intro { margin-top: 1.4rem; }
 /* The wall scrolls sideways only on phones, where nine figures do not fit; elsewhere it stays open so a lifting figure never summons a scrollbar. */
-.lu-wall { position:relative; display:flex; align-items:flex-end; gap:.4rem; margin-top:1.6rem; padding:2.2rem .9rem 0; border-bottom:8px solid #111; background-image: repeating-linear-gradient(180deg, transparent 0 34px, #111 34px 37px); background-size:100% 37px; background-position:0 6px; }
-@media (max-width: 767px) { .lu-wall { overflow-x:auto; overflow-y:hidden; padding-bottom:.3rem; padding-inline:.5rem; } .lu-wall::-webkit-scrollbar { height:12px; } }
-.lu-wall::before { content:"HEIGHT"; position:absolute; right:.6rem; top:.4rem; font-family: var(--font-bangers); font-size:.85rem; letter-spacing:.12em; color:#111; background:#fff3b0; border:2px solid #111; padding:0 .4rem; }
-.lu-fig { position:relative; flex:0 0 auto; display:grid; justify-items:center; width:5.6rem; scroll-snap-align:center; padding-bottom:.4rem; border:0; background:none; cursor:pointer; transform-origin:50% 100%; transition: transform .28s cubic-bezier(.2,.9,.3,1.3); }
-.lu-fig:hover { transform: translateY(-6px); }
-.lu-fig[aria-selected="true"] { transform: translateY(-16px) scale(1.12); z-index:1; }
-.lu-fig:focus-visible { outline:3px solid #ff2e63; outline-offset:4px; }
-.lu-head { display:grid; place-items:center; width:2.9rem; height:2.9rem; border-radius:50%; border:3px solid #111; background:var(--c); color:var(--ink,#111); font-family: var(--font-bangers); font-size:1.1rem; letter-spacing:.04em; box-shadow:3px 3px 0 #111; position:relative; z-index:1; }
-.lu-body { display:block; width:4.6rem; height:auto; margin-top:-.5rem; }
-.lu-card { position:absolute; left:50%; bottom:1rem; width:max-content; max-width:5.4rem; transform: translateX(-50%) rotate(-2deg); background:#fff; border:2px solid #111; padding:.05rem .35rem; font-size:.76rem; line-height:1.1; text-align:center; box-shadow:2px 2px 0 #111; transition: background .2s; }
-.lu-fig[aria-selected="true"] .lu-card { background:#fff3b0; }
-@media (max-width: 767px) { .lu-fig { width:4.6rem; } .lu-head { width:2.5rem; height:2.5rem; font-size:1rem; } .lu-body { width:3.9rem; } .lu-card { max-width:4.6rem; font-size:.68rem; } }
 .lu-say { margin-top:1.6rem; }
 .lu-say[hidden] { display:none; }
 .lu-bubble { padding:1.1rem 1.3rem 1rem; }
@@ -408,11 +395,9 @@ kbd { font: inherit; border:2px solid #111; padding:0 .35em; background:#fff; bo
 .lu-full summary::before { content:"▸"; font-size:.9em; } .lu-full[open] summary::before { content:"▾"; }
 .lu-full summary:hover { color:#ff2e63; } .lu-full summary:focus-visible { outline:3px solid #ff2e63; outline-offset:2px; }
 .lu-full > div { margin-top:.5rem; font-size:1.05rem; line-height:1.5; display:grid; gap:.75rem; }
-.lu-hint { margin-top:1rem; font-size:.9rem; color:#555; }
-.lu-count { margin-left:.4rem; font-size:1rem; letter-spacing:.06em; color:#111; }
 .lu-name { text-decoration: underline; text-decoration-color:#ff2e63; text-decoration-thickness:2px; text-underline-offset:3px; }
 .lu-name:hover { color:#b5123b; }
-@media (prefers-reduced-motion: reduce) { .figure-wrap.jump .hero-figure, .gear-front > g.pop, .gear-back > g.pop, .pw-panel .sticker-sheet .tag, .catcher.grab .hero-figure, .catcher.run .hero-figure, .balloon.caught, .cloud, .react-fx.show, .board-hero.jump .hero-figure, .dossier.in, .dossier.in .stamp-closed { animation:none; } .catcher, .balloon::after, .lu-fig, .folder, .rack-cover { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .figure-wrap.jump .hero-figure, .gear-front > g.pop, .gear-back > g.pop, .pw-panel .sticker-sheet .tag, .catcher.grab .hero-figure, .catcher.run .hero-figure, .balloon.caught, .cloud, .react-fx.show, .board-hero.jump .hero-figure, .dossier.in, .dossier.in .stamp-closed { animation:none; } .catcher, .balloon::after, .folder, .rack-cover { transition:none; } }
 
 /* ---- Touch targets: every control gets a 48px hit box (Google's tap-target size; WCAG asks 24). ----
    Borderless controls grow with padding and an equal negative margin, so nothing on screen moves.
